@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>拉一下，2027 就開掛</title>
-<meta name="claude:search" content="A Traditional Chinese New Year mini game styled as a red slot machine. The player pulls the lever for a random draw on two reels and gets a MATLAB function paired with a wish for 2027, plus a small first step. They can add a note to themselves, make a share image and copy the result. Also known as a fortune draw, slot machine or New Year resolution generator.">
+<meta name="claude:search" content="A Traditional Chinese New Year mini game styled as a red slot machine. The player can pick a birthday, then pulls the lever for a random draw on two reels and gets a MATLAB function paired with a wish for 2027, plus a small first step. They can add a note to themselves, make a share image and copy the result. Also known as a fortune draw, slot machine or New Year resolution generator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
 <style>
 :root{--red:#c4161c;--deep:#8d0c13;--ink:#2b0709;--paper:#fff;--gold:#ffd23f;--blush:#ffe9e4;--mono:"JetBrains Mono",Consolas,monospace}
@@ -34,18 +34,20 @@ button{cursor:pointer;font-weight:700;border:2px solid var(--ink);background:var
 .arm{position:absolute;right:-37px;top:70px;width:34px;height:150px;padding:0;border:0;background:none;min-height:0;transform-origin:50% 90%;transition:transform .25s}
 .arm svg{width:100%;height:100%;overflow:visible;display:block}
 .arm.go{transform:scaleY(-.55)}
+.ctl select{border:2px solid var(--ink);background:#fff;color:var(--ink);padding:0 8px;font-weight:700}
+.ctl label{display:flex;align-items:center;gap:6px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center;justify-content:center;font-weight:700}
-#run{background:var(--red);color:#fff;padding:0 30px;font-size:18px}
+#run{flex:0 0 auto;background:var(--red);color:#fff;padding:0 30px;font-size:18px}
 button:disabled{opacity:.6;cursor:wait}
 .bit{position:fixed;width:10px;height:16px;top:-20px;pointer-events:none;animation:fall 2.4s ease-in forwards;z-index:9}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
 </style>
 <header class="top"><div class="in">
 <h1>拉一下，2027 就開掛</h1>
-<p>拉下拉桿，領取你的新年期許</p>
+<p>選生日，拉下拉桿，領取你的新年期許</p>
 <div class="box">
 <div class="reels" aria-hidden="true"><span></span><div class="reel" id="r1"><div class="strip"></div></div><span>(</span><div class="reel" id="r2"><div class="strip"></div></div><span>)</span></div>
-<div class="ctl"><button id="run">拉一下</button></div>
+<div class="ctl"><label for="m">生日 <select id="m"></select> 月</label><label for="d"><select id="d" aria-label="日"></select> 日</label><button id="run">拉一下</button></div>
 <button class="arm" id="arm" aria-label="拉下拉桿執行"><svg viewBox="0 0 34 150"><path d="M0 118h22v24H0z" fill="#2b0709"/><path d="M17 130V28" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="17" cy="18" r="16" fill="#fff" stroke="#2b0709" stroke-width="3"/><circle cx="12" cy="13" r="4" fill="#ffd23f"/></svg></button>
 </div></div></header>
 <style>
@@ -72,12 +74,12 @@ button:disabled{opacity:.6;cursor:wait}
 <style>
 footer{color:#fff;padding:24px 0;text-align:center}
 </style>
-<footer><div class="in"><b>鈦思科技 TeraSoft</b> 祝你 2027 零報錯，新年快樂</div></footer>
+<footer><div class="in"><b>鈦思科技 TeraSoft</b> 祝你 2027 零 bug，新年快樂</div></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
 const F=[['magic'],['why'],['turbo'],['max'],['factorial'],['flip'],['sort'],['repmat'],['hot'],['inf'],['fix'],['cumsum']];
-const W=[['睡到自然醒','今晚把手機放到伸手拿不到的地方。'],['存款餘額','打開購物車，刪掉一樣其實不需要的東西。'],['一次跑過','寫完先存檔，再深呼吸，最後才按執行。'],['會議取消','找一場寄信就能講完的會，提議取消。'],['需求不改','下次開會，把結論寫下來請大家確認。'],['年終獎金','記下一件今年的戰功，年底談獎金就靠它。'],['準時下班','在行事曆上訂一個「天塌下來也要走」的時間。'],['零報錯','清掉一個你假裝沒看到很久的 warning。'],['特休假','打開行事曆，先圈一天起來。'],['午餐不踩雷','把最近吃到的一家好店，存進午餐口袋名單。']];
+const W=[['睡到自然醒','今晚把手機放到伸手拿不到的地方。'],['存款餘額','打開購物車，刪掉一樣其實不需要的東西。'],['一次跑過','寫完先存檔，再深呼吸，最後才按執行。'],['會議取消','找一場寄信就能講完的會，提議取消。'],['需求不改','下次開會，把結論寫下來請大家確認。'],['年終獎金','記下一件今年的戰功，年底談獎金就靠它。'],['準時下班','在行事曆上訂一個「天塌下來也要走」的時間。'],['零 bug','清掉一個你假裝沒看到很久的 warning。'],['特休假','打開行事曆，先圈一天起來。'],['午餐不踩雷','把最近吃到的一家好店，存進午餐口袋名單。']];
 const S=[
 ['鬧鐘被施了魔法，今年不會響','想睡到自然醒，不需要理由','入睡渦輪加速，躺下就關機','睡眠時數直接拉到最大值','睡眠階乘式暴增，黑眼圈歸零','鹹魚不翻身，繼續睡到自然醒','睡覺排第一，其他事醒來再說','週末早晨，複製貼上到星期一','被窩熱到發燙，誰都叫不醒','「再睡五分鐘」，這次是無限大','睡眠債修好修滿，一次還清','每天多睡一點，累積成好氣色'],
 ['月底看存款餘額，竟然還在','存款變多，不需要理由','存款渦輪加速，跑贏信用卡帳單','存款餘額直接拉到最大值','存款階乘式暴增，ATM 都嚇到','存款鹹魚翻身，月底不再吃土','存錢排第一，購物車先排隊','發薪日複製貼上一百次','存款數字燙到不敢直視','存款餘額多到顯示 Inf','荷包破洞修好修滿，不再漏財','存款天天累積，月底也敢點大杯'],
@@ -86,12 +88,14 @@ const S=[
 ['需求被施了定身術，不會再動','需求不改，不需要理由','定案渦輪加速，第一版就過關','需求穩定度拉到最大值','「就照這版」階乘式暴增','最終版大翻身，真的是最終版','第一版排第一，最後還是用它','「沒有要改」複製貼上一百次','定案的章熱騰騰，蓋了就不改','離下次改需求，還有無限久','規格修好修滿，沒有「順便」','信任天天累積，一句話就定案'],
 ['年終獎金變魔術，越變越多','年終獎金領超多，不需要理由','年終獎金渦輪加速，一路往上衝','年終獎金直接拉到最大值','年終獎金階乘式暴增','年終獎金大翻身，從薄變超厚','年終獎金排行榜，你排第一','年終獎金複製貼上一百次','年終獎金厚到發燙','年終獎金多到無限大','年終獎金修好修滿，再補一個零','年終獎金越積越多，領到手軟'],
 ['六點一到，你就從座位上消失','準時下班，不需要理由','收包包渦輪加速，六點零一進電梯','準時下班率直接拉到最大值','看到夕陽的次數，階乘式暴增','加班仔翻身，回家還有力氣追劇','下班排第一，訊息明天再回','星期五的六點，複製貼上一百次','六點鐘一響，鞋底跑到發燙','下班後的時間，無限大','工時修好修滿，六點就是六點','準時下班天天累積，全勤達成'],
-['紅字全部消失，是魔法吧','零報錯，不需要理由','除錯渦輪加速，午餐前就收工','程式信心值拉到最大值','綠燈階乘式暴增，紅字歸零','滿江紅大翻身，一片綠油油','零報錯排第一，warning 別想插隊','「0 errors」複製貼上一百次','鍵盤敲到發燙，報錯還是零','離下一個 error，無限遠','bug 修好修滿，週五也敢上線','零報錯天天累積，紀錄持續更新'],
+['紅字全部消失，是魔法吧','零 bug，不需要理由','除錯渦輪加速，午餐前就收工','程式信心值拉到最大值','綠燈階乘式暴增，紅字歸零','滿江紅大翻身，一片綠油油','零 bug 排第一，warning 別想插隊','「0 errors」複製貼上一百次','鍵盤敲到發燙，bug 還是零','離下一個 error，無限遠','bug 修好修滿，週五也敢上線','零 bug 天天累積，紀錄持續更新'],
 ['特休變魔術，請一天休九天','請特休，不需要理由','假單渦輪加速，秒送秒准','特休天數直接拉到最大值','假期階乘式暴增，放到忘記密碼','社畜翻身，在海邊曬另一面','請假排第一，工作請往後排','連假複製貼上一百次','沙灘熱到發燙，工作群組靜音','假期長度無限大，收假日不存在','行程修好修滿，就是不排工作','特休天天累積，一次放好放滿'],
 ['午餐被施了魔法，隨便點都好吃','午餐不踩雷，不需要理由','外送渦輪加速，還沒餓就到了','午餐 CP 值直接拉到最大值','好吃的店階乘式暴增，天天不重複','巷口便當大翻身，主菜變兩塊','午餐排第一，會議請往後排','神級便當，複製貼上一百次','便當熱到發燙，微波爐不用排隊','午休時間，感覺無限大','選擇障礙修好修滿，十秒決定吃什麼','口袋名單天天累積，不用再問吃什麼']];
 const say=()=>S[w][f];
 const H=72,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let f=0,w=1,busy=false,own='';
+const opts=(n,v)=>'<option value="">?</option>'+Array.from({length:n},(_,i)=>`<option${i+1===v?' selected':''}>${i+1}</option>`).join('');
+const days=()=>{const n=$('m').value?new Date(2028,+$('m').value,0).getDate():31;$('d').innerHTML=opts(n,Math.min(+$('d').value||0,n))};
 const bags={};
 const pick=(k,n,last)=>{let b=bags[k];if(!b||!b.length){b=bags[k]=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(b[n-1]===last)[b[0],b[n-1]]=[b[n-1],b[0]]}return b.pop()};
 const strip=(id,a)=>$(id).firstChild.innerHTML=Array(5).fill(a.map(x=>`<div>${x[0]}</div>`).join('')).join('');
@@ -102,8 +106,8 @@ const party=()=>{if(still)return;for(let i=0;i<36;i++){const b=document.createEl
 const spin=(nf,nw,label)=>{if(busy)return;busy=true;['run','arm'].forEach(i=>$(i).disabled=true);$('arm').classList.add('go');setTimeout(()=>$('arm').classList.remove('go'),350);$('shot').hidden=true;
  f=nf;w=nw;put('r1',12,f,3,still?0:1500);put('r2',10,w,3,still?0:2200);
  setTimeout(()=>{put('r1',12,f,1);put('r2',10,w,1);own=label;$('run').textContent='再拉一次';show();busy=false;['run','arm'].forEach(i=>$(i).disabled=false);party();const r=$('res').getBoundingClientRect();if(r.top>innerHeight-220)$('res').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})},still?0:2300)};
-const go=()=>{if(!busy)spin(pick('f',12,f),pick('w',10,w),'你抽到的 2027 開掛指令')};
-const image=async()=>{const text=cmd()+say()+$('note').value+'2027 開掛指令我的給自己鈦思科技 TeraSoft祝你零報錯，新年快樂';
+const go=()=>{if(!busy)spin(pick('f',12,f),pick('w',10,w),$('m').value&&$('d').value?`${$('m').value} 月 ${$('d').value} 日的你，抽到的 2027 開掛指令`:'你抽到的 2027 開掛指令')};
+const image=async()=>{const text=cmd()+say()+$('note').value+'2027 開掛指令我的給自己鈦思科技 TeraSoft祝你零 bug，新年快樂';
  await Promise.all(['900 60px "Noto Sans TC"','700 60px "Noto Sans TC"','700 60px "JetBrains Mono"'].map(x=>document.fonts.load(x,text))).catch(()=>{});
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
  const T=(s,y,px,col,font,max=860)=>{do{g.font=font.replace('#',px)}while(g.measureText(s).width>max&&(px-=2)>20);g.fillStyle=col;g.fillText(s,540,y)};
@@ -115,18 +119,18 @@ const image=async()=>{const text=cmd()+say()+$('note').value+'2027 開掛指令�
  R(70,304,940,720,50,'#8d0c13');R(70,280,940,720,50,'#ffd23f');R(110,320,860,300,30,'#2b0709');
  T(cmd(),492,96,'#ffd23f',mono,790);
  T(say(),750,64,'#2b0709','900 #px '+sans,840);
- const n=$('note').value.trim();if(n){T('給自己',846,34,'#2b0709','700 #px '+sans);T(n,912,46,'#c4161c','700 #px '+sans,840)}else T('祝你零報錯，新年快樂',880,46,'#c4161c','700 #px '+sans);
+ const n=$('note').value.trim();if(n){T('給自己',846,34,'#2b0709','700 #px '+sans);T(n,912,46,'#c4161c','700 #px '+sans,840)}else T('祝你零 bug，新年快樂',880,46,'#c4161c','700 #px '+sans);
  T('鈦思科技 TeraSoft',1190,48,'#fff','700 #px '+sans);
  $('img').src=c.toDataURL('image/png');$('shot').hidden=false;$('shot').scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'})};
-strip('r1',F);strip('r2',W);
+$('m').innerHTML=opts(12,0);days();$('m').onchange=days;strip('r1',F);strip('r2',W);
 $('run').onclick=go;$('arm').onclick=go;
 $('note').oninput=()=>{$('shot').hidden=true};
 $('pic').onclick=image;
 $('copy').onclick=async()=>{const n=$('note').value.trim(),t=`我的 2027 開掛指令：${cmd()}\n${say()}${n?'\n給自己：'+n:''}\n#MATLAB #鈦思科技`;let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}$('copy').textContent=ok?'已複製':'無法複製，請手動選取';setTimeout(()=>$('copy').textContent='複製文字',2000)};
-const start=s=>{if(s&&s.own!=null){f=s.f;w=s.w;own=s.own;$('note').value=s.note}put('r1',12,f,1);put('r2',10,w,1);show()};
+const start=s=>{if(s&&s.own!=null){$('m').value=s.m||'';days();$('d').value=s.d||'';f=s.f;w=s.w;own=s.own;$('note').value=s.note}put('r1',12,f,1);put('r2',10,w,1);show()};
 start();
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({f,w,own,note:$('note').value}));
+hot?.snapshot?.(()=>({m:$('m').value,d:$('d').value,f,w,own,note:$('note').value}));
 if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
 }
 </script>
